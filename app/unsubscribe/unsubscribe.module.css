@@ -1,0 +1,80 @@
+.page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9rem 1.25rem 5rem;
+  background: var(--background);
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-brand);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+  margin: 1.25rem 0 1rem;
+  color: var(--foreground);
+}
+
+.text {
+  color: var(--foreground);
+  opacity: 0.8;
+  line-height: 1.7;
+  margin: 0 0 1.25rem;
+}
+
+.link {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.actions button {
+  font-family: inherit;
+}
+
+.iconGold {
+  color: var(--color-gold);
+}
+
+.iconOk {
+  color: var(--color-teal-light, var(--color-teal));
+}
+
+.iconError {
+  color: #ff8a8a;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 2.25rem 1.5rem;
+  }
+}

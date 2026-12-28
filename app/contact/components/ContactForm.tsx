@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import styles from "./ContactForm.module.css";
+import { sendInquiry } from "@/lib/api";
 
 interface CollaborationPayload {
   fullName: string;
@@ -25,13 +26,21 @@ interface CollaborationPayload {
   collaboration: string;
 }
 
-// TODO: Point this at the real collaboration-submission endpoint once the
-// backend accepts a free-text `collaboration` field (the current shared
-// endpoint only accepts `collaboration_type_ids`). Until then this stub
-// simulates the round trip so the form's UX can be built and tested.
-async function submitCollaboration(payload: CollaborationPayload): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, 900));
-  console.log("Collaboration request (stub submission):", payload);
+// Saves the request in the VOH backend (Covantum's own inquiries table, marked
+// as coming from the contact page) and emails the Covantum team.
+function submitCollaboration(payload: CollaborationPayload, website: string) {
+  return sendInquiry({
+    source: "contact",
+    full_name: payload.fullName.trim(),
+    email: payload.email.trim(),
+    phone: payload.mobile.trim(),
+    organization: payload.company.trim(),
+    job_title: payload.designation.trim(),
+    message: payload.collaboration.trim(),
+    // The Terms checkbox is required, so the form only submits once it is ticked.
+    consent: true,
+    website,
+  });
 }
 
 export default function ContactForm() {
@@ -47,6 +56,8 @@ export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [error, setError] = useState("");
+  // Hidden anti-spam field: people never see it, bots fill it in.
+  const [website, setWebsite] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -75,7 +86,7 @@ export default function ContactForm() {
       setSubmitting(true);
       setError("");
 
-      await submitCollaboration(formData);
+      await submitCollaboration(formData, website);
 
       setShowSuccessModal(true);
 
@@ -87,8 +98,8 @@ export default function ContactForm() {
         designation: "",
         collaboration: "",
       });
-    } catch (err: any) {
-      setError(err.message || "Something went wrong. Please try again.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -176,6 +187,17 @@ export default function ContactForm() {
               </Link>
             </p>
           </div>
+
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+          />
 
           {error && (
             <div className={styles.errorBox}>

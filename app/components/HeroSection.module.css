@@ -6,7 +6,7 @@
   overflow: hidden;
   background-color: var(--color-navy-dark);
   margin: 80px 2.5rem 0 2.5rem;
-  padding: 0 0 2rem 0;
+  padding: 0 0 3.5rem 0;
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
@@ -90,7 +90,7 @@
 }
 
 .content {
-  max-width: 800px;
+  max-width: 820px;
 }
 
 .eyebrow {
@@ -109,8 +109,8 @@
 
 .title {
   color: white; /* Force white for dark hero */
-  font-size: clamp(3rem, 6vw, 5rem);
-  line-height: 1.1;
+  font-size: clamp(2.4rem, 4.6vw, 3.9rem);
+  line-height: 1.15;
   margin-bottom: 1.5rem;
 }
 
@@ -122,8 +122,83 @@
   color: rgba(255, 255, 255, 0.8);
   font-size: clamp(1.1rem, 2vw, 1.25rem);
   line-height: 1.6;
-  max-width: 600px;
-  margin-bottom: 3rem;
+  max-width: 680px;
+  margin-bottom: 1rem;
+}
+
+.subtitleSecondary {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+}
+
+.hexLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brandStatement {
+  margin: 2.25rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.pillar {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.pillar:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(215, 176, 104, 0.3);
+  transform: translateY(-4px);
+}
+
+.pillarIcon {
+  color: var(--color-gold);
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+}
+
+.pillarTitle {
+  color: white;
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.pillarDesc {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .ctaGroup {
@@ -182,7 +257,7 @@
     /* Scales with viewport width so "Precision Thinking." and "Proven
        Outcomes." each keep fitting on their own line (see .titleNowrap)
        instead of overflowing on narrow phones. */
-    font-size: clamp(1.6rem, 7.4vw, 2.6rem);
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
     line-height: 1.2;
     margin-bottom: 1rem;
   }
@@ -191,7 +266,22 @@
     font-size: 1rem;
     line-height: 1.7;
     max-width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .subtitleSecondary {
+    font-size: 0.95rem;
     margin-bottom: 2rem;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .brandStatement {
+    font-size: 0.9rem;
   }
 
   .ctaGroup {

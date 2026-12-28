@@ -189,3 +189,19 @@
   margin-top: 1rem;
   text-decoration: none;
 }
+/* Active menu item (Home is active by default on the home page) */
+.navLinkActive {
+  color: var(--color-teal);
+}
+
+.headerScrolled .navLinkActive {
+  color: var(--color-gold);
+}
+
+.navLinkActive::after {
+  width: 100%;
+}
+
+.mobileNavLinkActive {
+  color: var(--color-teal);
+}

@@ -2,14 +2,25 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import styles from './Header.module.css';
 
+// Home is the first (default) menu item. About Us is kept last.
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/#practice-areas', label: 'What We Do' },
+  { href: '/#values', label: 'Our Values' },
+  { href: '/#who-we-serve', label: 'Who We Serve' },
+  { href: '/about', label: 'About Us' },
+];
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,25 +35,36 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Only full pages are marked active (Home on "/", About Us on "/about").
+  const isActive = (href: string) => {
+    if (href.includes('#')) return false;
+    const path = (pathname || '/').replace(/\/$/, '') || '/';
+    return path === href;
+  };
+
   return (
     <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
       <div className={styles.container}>
         <Link href="/" className={styles.logoLink}>
           <Logo />
         </Link>
-        
+
         <nav className={styles.navDesktop}>
-          <Link href="/about" className={styles.navLink}>About Us</Link>
-          <Link href="/#practice-areas" className={styles.navLink}>What We Do</Link>
-          <Link href="/#values" className={styles.navLink}>Our Values</Link>
-          <Link href="/#who-we-serve" className={styles.navLink}>Who We Serve</Link>
-           <Link href="/careers" className={styles.navLink}>Careers</Link>
-          <Link href="/contact" className={styles.contactBtn}>Let's Connect</Link>
-           
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${styles.navLink} ${isActive(item.href) ? styles.navLinkActive : ''}`}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/contact" className={styles.contactBtn}>Let&apos;s Connect</Link>
         </nav>
 
-        <button 
-          className={styles.mobileMenuBtn} 
+        <button
+          className={styles.mobileMenuBtn}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle Menu"
         >
@@ -52,24 +74,24 @@ export default function Header() {
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className={styles.mobileNav}
           >
-            <Link href="/about" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>About Us</Link>
-            <Link href="/#practice-areas" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>What We Do</Link>
-            <Link href="/#values" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>Our Values</Link>
-            <Link href="/#who-we-serve" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>Who We Serve</Link>
-            <Link href="/contact" className={styles.mobileContactBtn} onClick={() => setMobileMenuOpen(false)}>Let's Connect</Link>
-          <Link
-  href="/careers"
-  className={styles.mobileNavLink}
-  onClick={() => setMobileMenuOpen(false)}
->
-  Careers
-</Link>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.mobileNavLink} ${isActive(item.href) ? styles.mobileNavLinkActive : ''}`}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/contact" className={styles.mobileContactBtn} onClick={() => setMobileMenuOpen(false)}>Let&apos;s Connect</Link>
           </motion.div>
         )}
       </AnimatePresence>
