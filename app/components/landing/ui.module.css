@@ -1,0 +1,256 @@
+/* ---------- SplitReveal ---------- */
+.split {
+  font-kerning: normal;
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--cv-head);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cv-teal);
+}
+
+.eyebrowLight {
+  color: var(--cv-blue-teal);
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cv-gold);
+  flex-shrink: 0;
+}
+
+.eyebrowLine {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ---------- CTA ---------- */
+.ctaWrap {
+  display: inline-block;
+  will-change: transform;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-family: var(--cv-head);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    color 0.5s var(--cv-ease),
+    border-color 0.5s var(--cv-ease),
+    box-shadow 0.5s var(--cv-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--cv-gold);
+  outline-offset: 3px;
+}
+
+.cta:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ctaFill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.6s var(--cv-ease);
+}
+
+.cta:hover .ctaFill,
+.cta:focus-visible .ctaFill {
+  transform: translateY(0);
+}
+
+.ctaLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Text rolls up and is replaced by a copy on hover */
+.ctaText {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+.ctaRoll {
+  display: inline-block;
+  transition: transform 0.55s var(--cv-ease);
+}
+
+.ctaText[data-text]::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  white-space: nowrap;
+  transition: transform 0.55s var(--cv-ease);
+}
+
+.cta:hover .ctaText[data-text] .ctaRoll,
+.cta:hover .ctaText[data-text]::after {
+  transform: translateY(-100%);
+}
+
+.ctaIcon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.ctaIcon svg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s var(--cv-ease);
+}
+
+.ctaIcon svg:last-child {
+  transform: translate(-120%, 120%);
+}
+
+.cta:hover .ctaIcon svg:first-child {
+  transform: translate(120%, -120%);
+}
+
+.cta:hover .ctaIcon svg:last-child {
+  transform: translate(0, 0);
+}
+
+.primary {
+  background: var(--cv-navy);
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(2, 34, 74, 0.55);
+}
+.primary .ctaFill {
+  background: var(--cv-teal);
+}
+.primary:hover {
+  box-shadow: 0 16px 36px -14px rgba(13, 125, 122, 0.7);
+}
+
+.outline {
+  background: transparent;
+  color: var(--cv-navy);
+  border-color: rgba(2, 34, 74, 0.28);
+}
+.outline .ctaFill {
+  background: var(--cv-navy);
+}
+.outline:hover {
+  color: #fff;
+  border-color: var(--cv-navy);
+}
+
+.light {
+  background: #fff;
+  color: var(--cv-navy);
+}
+.light .ctaFill {
+  background: var(--cv-blue-teal);
+}
+.light:hover {
+  color: var(--cv-navy-deep);
+}
+
+.ghostLight {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.ghostLight .ctaFill {
+  background: #fff;
+}
+.ghostLight:hover {
+  color: var(--cv-navy);
+  border-color: #fff;
+}
+
+/* ---------- Text link ---------- */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  font-family: var(--cv-head);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--cv-teal);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.textLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.5s var(--cv-ease);
+}
+
+.textLink:hover::after,
+.textLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.textLink:focus-visible {
+  outline: 2px solid var(--cv-gold);
+  outline-offset: 4px;
+}
+
+.textLinkIcon {
+  transition: transform 0.45s var(--cv-ease);
+}
+
+.textLink:hover .textLinkIcon {
+  transform: translate(3px, -3px);
+}
+
+.textLinkLight {
+  color: var(--cv-blue-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaFill,
+  .ctaIcon svg,
+  .textLink::after {
+    transition: none;
+  }
+}

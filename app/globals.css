@@ -100,6 +100,81 @@ p {
   opacity: 0.85;
 }
 
+/* ---------- Home page (brand-guideline theme) ----------
+   The home page uses the light "paper + Deep Navy" look from the brand
+   guidelines. These element resets have the same specificity as the global
+   h1/p rules above and come later, so they win; component classes still
+   override them. */
+.cv-landing {
+  --cv-navy: #02224a;
+  --cv-navy-deep: #011733;
+  --cv-teal: #0d7d7a;
+  --cv-teal-blue: #0c5c84;
+  --cv-blue-teal: #40a7bf;
+  --cv-gold: #d2ab62;
+  --cv-ink: #1a1a1a;
+  --cv-grey: #6b7280;
+  --cv-light: #f4f5f7;
+  --cv-paper: #fdf8f2;
+  --cv-line: rgba(2, 34, 74, 0.14);
+  --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cv-head: var(--font-plex), "IBM Plex Sans", Arial, sans-serif;
+  --cv-body: var(--font-inter), Inter, Arial, sans-serif;
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+  font-family: var(--cv-body);
+  color-scheme: light;
+}
+
+:where(.cv-landing) h1,
+:where(.cv-landing) h2,
+:where(.cv-landing) h3,
+:where(.cv-landing) h4,
+:where(.cv-landing) h5,
+:where(.cv-landing) h6 {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-family: var(--cv-head);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+:where(.cv-landing) p {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  opacity: 1;
+}
+
+:where(.cv-landing) ul {
+  list-style: none;
+}
+
+.cv-landing ::selection {
+  background: var(--cv-teal);
+  color: #fff;
+}
+
+/* overflow-x: hidden on html/body makes body a scroll container, which stops
+   position: sticky from working. clip prevents sideways overflow without that. */
+html:has(.cv-landing),
+html:has(.cv-landing) body {
+  overflow-x: clip;
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 /* Glassmorphism Utilities */
 .glass-panel {
   background: var(--glass-bg);

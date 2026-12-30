@@ -1,0 +1,225 @@
+.section {
+  padding: clamp(5rem, 11vw, 9rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem);
+  background: var(--cv-paper);
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  row-gap: clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: grid;
+  align-content: start;
+  gap: 1.4rem;
+}
+
+.title {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cv-navy);
+}
+
+.teal {
+  color: var(--cv-teal);
+}
+
+.statement {
+  align-self: end;
+  font-family: var(--cv-head);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.9vw, 2.55rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--cv-navy);
+}
+
+/* ---------- Values card ---------- */
+.cardCol {
+  position: relative;
+}
+
+.card {
+  position: sticky;
+  top: 110px;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 80% 0%, rgba(13, 125, 122, 0.45), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(12, 92, 132, 0.55), transparent 60%),
+    var(--cv-navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardInner {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.cardLines {
+  position: absolute;
+  width: 78%;
+  height: auto;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.cardLines polygon:last-child {
+  stroke-dasharray: 3 9;
+  stroke: rgba(64, 167, 191, 0.55);
+}
+
+.cardMark {
+  position: relative;
+  width: 34%;
+  height: auto;
+  /* approved all-white version on navy */
+  filter: brightness(0) invert(1);
+}
+
+.values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 1.1rem 1.4rem;
+  font-family: var(--cv-head);
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: background-color 0.4s;
+}
+
+.value:nth-child(odd) {
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.value:nth-child(-n + 2) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.value:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.valueNum {
+  font-size: 0.7rem;
+  color: var(--cv-gold);
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Body copy ---------- */
+.body {
+  display: grid;
+  align-content: start;
+  gap: 1.4rem;
+  max-width: 640px;
+  padding-top: 0.5rem;
+}
+
+.body p {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.75;
+  color: #2b3442;
+}
+
+.body .guided {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--cv-gold);
+  color: var(--cv-navy);
+}
+
+.guided strong {
+  font-weight: 500;
+  color: var(--cv-teal);
+}
+
+.bodyCta {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  max-width: 1320px;
+  margin: clamp(4rem, 8vw, 6.5rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  border-top: 1px solid var(--cv-line);
+}
+
+.stat {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.8rem 1.5rem 0 0;
+}
+
+.stat + .stat {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--cv-line);
+}
+
+.statNum {
+  font-family: var(--cv-head);
+  font-weight: 700;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--cv-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cv-grey);
+  max-width: 22ch;
+}
+
+@media (max-width: 960px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    position: relative;
+    top: 0;
+    aspect-ratio: 5 / 4;
+    max-width: 560px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+  .stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .card {
+    aspect-ratio: 1;
+  }
+  .value {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,115 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: all;
+}
+
+.curtainA,
+.curtainB {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.curtainA {
+  background: var(--cv-navy);
+  display: grid;
+  place-items: center;
+}
+
+.curtainB {
+  background: var(--cv-teal);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.mark {
+  width: clamp(72px, 9vw, 104px);
+  height: auto;
+  /* approved all-white version of the mark for dark backgrounds */
+  filter: brightness(0) invert(1);
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--cv-head);
+  font-weight: 500;
+  font-size: clamp(0.7rem, 1.6vw, 0.9rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0;
+}
+
+.mask > span {
+  display: inline-block;
+}
+
+.teal {
+  color: var(--cv-blue-teal);
+}
+
+.connector {
+  display: inline-flex;
+  align-items: center;
+}
+
+.line {
+  width: clamp(14px, 3vw, 28px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transform-origin: center;
+}
+
+.ring {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cv-gold);
+}
+
+.count {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vw, 2.5rem);
+  font-family: var(--cv-head);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .tagline {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .connector {
+    transform: rotate(90deg);
+  }
+}

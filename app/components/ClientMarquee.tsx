@@ -1,6 +1,6 @@
-import styles from './ClientMarquee.module.css';
+﻿import styles from './ClientMarquee.module.css';
 
-const logosRow1 = [
+export const logosRow1 = [
   { id: 1, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750929444133%3A0.6026340230187128.png", alt: "Lupin" },
   { id: 2, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750932619919%3A0.7113229920799513.png", alt: "Invest India" },
   { id: 3, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750933179439%3A0.6225826135120784.png", alt: "National Cheng Kung University" },
@@ -40,7 +40,7 @@ const logosRow1 = [
   { id: 37, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773610922110%3A0.914603753249621.png", alt: "Cipla" },
 ];
 
-const logosRow2 = [
+export const logosRow2 = [
   { id: 38, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773610951307%3A0.21114193972344308.jpg", alt: "CooperSurgical" },
   { id: 39, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773610978652%3A0.7435113650148077.png", alt: "Dozee" },
   { id: 40, src: "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773611008260%3A0.1367538773223378.png", alt: "Emversity" },

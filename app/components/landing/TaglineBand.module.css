@@ -1,0 +1,63 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem) 0;
+  background: var(--cv-navy);
+  color: #fff;
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.paper {
+  background: var(--cv-paper);
+  color: var(--cv-navy);
+  border-block: 1px solid var(--cv-line);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.word {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--cv-head);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4.2vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+}
+
+.paper .outline {
+  -webkit-text-stroke-color: rgba(2, 34, 74, 0.45);
+}
+
+.sep {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(28px, 3vw, 44px);
+  height: clamp(28px, 3vw, 44px);
+  margin: 0 clamp(1rem, 2.5vw, 2.25rem);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.sep i {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--cv-gold);
+}
